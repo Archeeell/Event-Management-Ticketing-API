@@ -1,4 +1,11 @@
 # IntelliJ IDEA project files
+*.class
+database.db
+.vscode/
+build/
+target/
+*.log
+
 .idea/
 *.iml
 
