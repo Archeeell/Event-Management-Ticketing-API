@@ -10,6 +10,7 @@ import repository.TicketRepository;
 
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 
 public class TicketService {
@@ -89,6 +90,14 @@ public class TicketService {
             return null;
         }
 
+        if ("REFUNDED".equalsIgnoreCase(
+                ticket.getStatus())) {
+
+            throw new RefundNotAllowedException(
+                    "Tiket sudah direfund"
+            );
+        }
+
         Event event =
                 eventRepository.findById(
                         ticket.getEventId()
@@ -109,15 +118,37 @@ public class TicketService {
         Refundable refundable =
                 (Refundable) event;
 
-        int daysBeforeEvent = 30;
+        LocalDate today = LocalDate.now();
+
+        LocalDate eventDate =
+                LocalDate.parse(event.getDate());
+
+        long daysBeforeEvent =
+                ChronoUnit.DAYS.between(
+                        today,
+                        eventDate
+                );
+
+        if (daysBeforeEvent < 0) {
+            throw new RefundNotAllowedException(
+                    "Event sudah berlangsung"
+            );
+        }
 
         double percentage =
                 refundable.calculateRefund(
-                        daysBeforeEvent
+                        (int) daysBeforeEvent
                 );
 
+        if (percentage <= 0) {
+            throw new RefundNotAllowedException(
+                    "Refund tidak diizinkan"
+            );
+        }
+
         double refundAmount =
-                ticket.getTotalPrice() * percentage;
+                ticket.getTotalPrice()
+                        * percentage;
 
         ticket.setRefundAmount(refundAmount);
         ticket.setStatus("REFUNDED");
