@@ -1,47 +1,61 @@
 package service;
 
-import exception.EventNotFoundException;
 import model.Event;
+import model.Venue;
 import repository.EventRepository;
-
-import java.sql.SQLException;
+import repository.VenueRepository;
 import java.util.List;
 
 public class EventService {
+    private final EventRepository eventRepository;
+    private final VenueRepository venueRepository;
 
-    private final EventRepository eventRepository = new EventRepository();
-
-    public Event createEvent(Event event) throws SQLException {
-        return eventRepository.create(event);
+    public EventService() {
+        this.eventRepository = new EventRepository();
+        this.venueRepository = new VenueRepository();
     }
 
-    public Event getEventById(String id)
-            throws SQLException, EventNotFoundException {
-
-        Event event = eventRepository.findById(id);
-
-        if (event == null) {
-            throw new EventNotFoundException(
-                    "Event dengan ID " + id + " tidak ditemukan"
-            );
+    public Venue createVenue(String id, String name, String address, int maxCapacity) {
+        Venue venue = new Venue(id, name, address, maxCapacity);
+        try {
+            venueRepository.create(venue);
+        } catch (Exception e) {
+            System.out.println("Eror saat insert venue: " + e.getMessage());
         }
+        return venue;
+    }
 
+    public Event createEvent(Event event) {
+        try {
+
+            eventRepository.create(event);
+        } catch (Exception e) {
+            System.out.println("Eror saat insert event: " + e.getMessage());
+        }
         return event;
     }
 
-    public List<Event> getAllEvents() throws SQLException {
-        return eventRepository.findAll();
+    public List<Event> getAllEvents() {
+        try {
+            return eventRepository.findAll();
+        } catch (Exception e) {
+            return java.util.Collections.emptyList();
+        }
     }
 
-    public List<Event> getEventsByType(String type)
-            throws SQLException {
-
-        return eventRepository.findByType(type);
+    public Event getEventById(String id) {
+        try {
+            return eventRepository.findById(id);
+        } catch (Exception e) {
+            return null;
+        }
     }
 
-    public Event updateEvent(Event event)
-            throws SQLException {
-
-        return eventRepository.update(event);
+    public Venue getVenueById(String id) {
+        try {
+            return venueRepository.findById(id);
+        } catch (Exception e) {
+            return null;
+        }
     }
 }
