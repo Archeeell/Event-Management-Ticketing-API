@@ -15,140 +15,74 @@ import java.util.List;
 
 public class TicketService {
 
-    private final TicketRepository ticketRepository =
-            new TicketRepository();
+    private final TicketRepository ticketRepository = new TicketRepository();
+    private final EventRepository eventRepository = new EventRepository();
 
-    private final EventRepository eventRepository =
-            new EventRepository();
-
-    public Ticket createTicket(Ticket ticket)
-            throws SQLException {
-
+    public Ticket createTicket(Ticket ticket) throws SQLException {
         return ticketRepository.create(ticket);
     }
 
-    public Ticket getTicketById(String id)
-            throws SQLException {
-
+    public Ticket getTicketById(String id) throws SQLException {
         return ticketRepository.findById(id);
     }
 
-    public List<Ticket> getAllTickets()
-            throws SQLException {
-
+    public List<Ticket> getAllTickets() throws SQLException {
         return ticketRepository.findAll();
     }
 
-    public List<Ticket> getTicketsByUser(String userId)
-            throws SQLException {
-
+    public List<Ticket> getTicketsByUser(String userId) throws SQLException {
         return ticketRepository.findByUserId(userId);
     }
 
-    public List<Ticket> getTicketsByEvent(String eventId)
-            throws SQLException {
-
+    public List<Ticket> getTicketsByEvent(String eventId) throws SQLException {
         return ticketRepository.findByEventId(eventId);
     }
 
-    public Ticket purchaseTicket(
-            Ticket ticket
-    ) throws SQLException, EventNotFoundException {
-
-        Event event =
-                eventRepository.findById(ticket.getEventId());
+    public Ticket purchaseTicket(Ticket ticket) throws SQLException, EventNotFoundException {
+        Event event = eventRepository.findById(ticket.getEventId());
 
         if (event == null) {
-            throw new EventNotFoundException(
-                    "Event tidak ditemukan"
-            );
+            throw new EventNotFoundException("Event tidak ditemukan");
         }
 
-        double unitPrice =
-                event.calculateTicketPrice(
-                        ticket.getCategory()
-                );
-
+        double unitPrice = event.calculateTicketPrice(ticket.getCategory());
         ticket.setUnitPrice(unitPrice);
-
-        ticket.setTotalPrice(
-                unitPrice * ticket.getQuantity()
-        );
-
+        ticket.setTotalPrice(unitPrice * ticket.getQuantity());
         ticket.setStatus("ACTIVE");
 
         return ticketRepository.create(ticket);
     }
 
-    public Ticket refundTicket(String ticketId)
-            throws Exception {
-
-        Ticket ticket =
-                ticketRepository.findById(ticketId);
+    public Ticket refundTicket(String ticketId) throws Exception {
+        Ticket ticket = ticketRepository.findById(ticketId);
 
         if (ticket == null) {
             return null;
         }
 
-        if ("REFUNDED".equalsIgnoreCase(
-                ticket.getStatus())) {
-
-            throw new RefundNotAllowedException(
-                    "Tiket sudah direfund"
-            );
-        }
-
-        Event event =
-                eventRepository.findById(
-                        ticket.getEventId()
-                );
+        Event event = eventRepository.findById(ticket.getEventId());
 
         if (event == null) {
-            throw new EventNotFoundException(
-                    "Event tidak ditemukan"
-            );
+            throw new EventNotFoundException("Event tidak ditemukan");
         }
 
+        // Cek Polimorfisme Interface Spek Dosen (Bab 5.6)
         if (!(event instanceof Refundable)) {
-            throw new RefundNotAllowedException(
-                    "Event tidak mendukung refund"
-            );
+            throw new RefundNotAllowedException("Event tidak mendukung refund");
         }
 
-        Refundable refundable =
-                (Refundable) event;
+        Refundable refundable = (Refundable) event;
 
-        LocalDate today = LocalDate.now();
-
-        LocalDate eventDate =
-                LocalDate.parse(event.getDate());
-
-        long daysBeforeEvent =
-                ChronoUnit.DAYS.between(
-                        today,
-                        eventDate
-                );
+        LocalDate hariIni = LocalDate.now();
+        LocalDate tanggalEvent = LocalDate.parse(event.getDate());
+        int daysBeforeEvent = (int) ChronoUnit.DAYS.between(hariIni, tanggalEvent);
 
         if (daysBeforeEvent < 0) {
-            throw new RefundNotAllowedException(
-                    "Event sudah berlangsung"
-            );
+            throw new RefundNotAllowedException("Event sudah selesai dilaksanakan, tidak bisa refund!");
         }
 
-        double percentage =
-                refundable.calculateRefund(
-                        (int) daysBeforeEvent
-                );
-
-        if (percentage <= 0) {
-            throw new RefundNotAllowedException(
-                    "Refund tidak diizinkan"
-            );
-        }
-
-        double refundAmount =
-                ticket.getTotalPrice()
-                        * percentage;
+        double percentage = refundable.calculateRefund(daysBeforeEvent);
+        double refundAmount = ticket.getTotalPrice() * percentage;
 
         ticket.setRefundAmount(refundAmount);
         ticket.setStatus("REFUNDED");
