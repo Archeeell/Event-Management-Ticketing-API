@@ -2,15 +2,27 @@ package service;
 
 import model.User;
 import repository.UserRepository;
-
 import java.sql.SQLException;
 import java.util.List;
+import java.util.Random;
 
 public class UserService {
+    private final UserRepository userRepository;
 
-    private final UserRepository userRepository = new UserRepository();
+    public UserService() {
+        this.userRepository = new UserRepository();
+    }
 
-    public User createUser(User user) throws SQLException {
+    public User registerUser(User user) throws SQLException {
+        if (user.getId() == null || user.getId().isEmpty()) {
+            int randomNum = new Random().nextInt(900) + 100;
+            user.setId("USR-" + randomNum);
+        }
+
+        if (user.getName() == null || user.getEmail() == null) {
+            throw new IllegalArgumentException("Nama dan Email tidak boleh kosong!");
+        }
+
         return userRepository.create(user);
     }
 
@@ -20,13 +32,5 @@ public class UserService {
 
     public List<User> getAllUsers() throws SQLException {
         return userRepository.findAll();
-    }
-
-    public List<User> getUsersByRole(String role) throws SQLException {
-        return userRepository.findByRole(role);
-    }
-
-    public User updateUser(User user) throws SQLException {
-        return userRepository.update(user);
     }
 }
