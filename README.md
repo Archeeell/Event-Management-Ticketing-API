@@ -32,3 +32,24 @@ Jika ingin menjalankan secara manual via terminal, masuk ke folder `src/` terleb
 
   # Linux/Mac
   javac -cp ".:../lib/*" App.java server/*.java database/*.java
+  Menjalankan Server:
+=- Menjalankan Server: -=
+Bash
+# Windows
+java -cp ".;../lib/*" App
+
+# Linux/Mac
+java -cp ".:../lib/*" App
+
+Jika server berhasil menyala, akan muncul pesan log di konsol:SERVER BERHASIL DINYALAKAN di URL Lokal: http://localhost:8080
+
+📋 Daftar Rute & Endpoint API (Untuk Pengujian Postman)
+Aplikasi ini berjalan di port 8080 secara default (http://localhost:8080). Berikut adalah seluruh daftar endpoint API kelompok kami yang siap diuji di Postman:
+
+👤 1. Fitur Manajemen UserMethodEndpointKeteranganGET/api/usersMengambil seluruh data userGET/api/users/{id}Mengambil data user berdasarkan IDPOST/api/usersMenambahkan/Registrasi user baru
+
+🏢 2. Fitur Manajemen VenueMethodEndpointKeteranganGET/api/venuesMengambil seluruh data tempat/venueGET/api/venues/{id}Mengambil data venue berdasarkan IDPOST/api/venuesMenambahkan data venue baru
+
+🎤 3. Fitur Manajemen EventMethodEndpointKeteranganGET/api/events/price-summaryMengambil ringkasan harga tiket eventGET/api/eventsMengambil seluruh data eventGET/api/events/{id}Mengambil data event berdasarkan IDPOST/api/eventsMenambahkan data event baru
+
+🎫 4. Fitur Transaksi TiketMethodEndpointKeteranganGET/api/ticketsMengambil seluruh data transaksi tiketGET/api/tickets/{id}Mengambil detail tiket berdasarkan IDPOST/api/ticketsMelakukan pembelian tiket baruPUT/api/tickets/{id}/refundMelakukan proses pengembalian dana (refund)
