@@ -36,6 +36,7 @@ public class EventHandler {
         venueMap.put("name", venue != null ? venue.getName() : "Unknown Venue");
         jsonResponse.put("venue", venueMap);
 
+
         User organizer = userService.getUserById(event.getOrganizerId());
         java.util.Map<String, Object> orgMap = new java.util.LinkedHashMap<>();
         orgMap.put("id", event.getOrganizerId());
@@ -109,5 +110,59 @@ public class EventHandler {
         }
 
         res.sendCreated(eventService.createEvent(event));
+    }
+
+    public static void update(Request req, Response res) {
+        try {
+            String id = req.getPathParam("id");
+            Map<String, Object> body = req.getJSON();
+            if (body == null) {
+                res.sendError(400, "Body tidak boleh kosong");
+                return;
+            }
+
+            String type = (String) body.get("type");
+            String name = (String) body.get("name");
+            String venueId = (String) body.get("venueId");
+            String organizerId = (String) body.get("organizerId");
+            String date = (String) body.get("date");
+            double basePrice = body.get("basePrice") != null ? ((Number) body.get("basePrice")).doubleValue() : 0.0;
+
+            Event eventBaru;
+            switch (type != null ? type.toLowerCase() : "") {
+                case "concert":
+                    eventBaru = new Concert(id, name, venueId, organizerId, date, basePrice);
+                    break;
+                case "seminar":
+                    eventBaru = new Seminar(id, name, venueId, organizerId, date, basePrice);
+                    break;
+                default:
+                    eventBaru = new SportMatch(id, name, venueId, organizerId, date, basePrice);
+            }
+
+            Event hasilUpdate = eventService.updateEvent(id, eventBaru);
+            res.sendSuccess(hasilUpdate);
+
+        } catch (Exception e) {
+            res.sendError(400, "Gagal mengupdate event: " + e.getMessage());
+        }
+    }
+
+    public static void getSalesReport(Request req, Response res) {
+        try {
+            String eventId = req.getQueryParam("eventId");
+            if (eventId == null || eventId.isEmpty()) {
+                res.sendError(400, "Query parameter 'eventId' wajib diisi!");
+                return;
+            }
+            java.util.Map<String, Object> reportData = eventService.getSalesReport(eventId);
+            if (reportData == null) {
+                res.sendError(404, "Laporan tidak ditemukan karena Event ID tidak valid.");
+                return;
+            }
+            res.sendSuccess(reportData);
+        } catch (Exception e) {
+            res.sendError(500, "Gagal memuat laporan penjualan: " + e.getMessage());
+        }
     }
 }
