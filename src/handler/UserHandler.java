@@ -70,6 +70,7 @@ public class UserHandler {
             if (id == null || id.isEmpty()) {
                 id = "USR-" + (new Random().nextInt(900) + 100);
             }
+
             User user = new User(
                     id,
                     (String) body.get("name"),
@@ -81,6 +82,25 @@ public class UserHandler {
             res.sendCreated(userService.registerUser(user));
         } catch (Exception e) {
             res.sendError(400, "Registrasi Gagal: " + e.getMessage());
+        }
+    }
+
+    public static void update(Request req, Response res) {
+        try {
+            String id = req.getPathParam("id");
+            Map<String, Object> body = req.getJSON();
+            User userBaru = new User(
+                    id,
+                    (String) body.get("name"),
+                    (String) body.get("email"),
+                    (String) body.get("phone"),
+                    (String) body.get("role")
+            );
+            User hasilUpdate = userService.updateUser(id, userBaru);
+            res.sendSuccess(hasilUpdate);
+
+        } catch (Exception e) {
+            res.sendError(400, "Gagal mengupdate user: " + e.getMessage());
         }
     }
 }
