@@ -3,13 +3,13 @@ package handler;
 import model.Venue;
 import server.Request;
 import server.Response;
-import service.EventService;
+import service.VenueService;
 import java.util.Map;
 import java.util.Random;
 
 public class VenueHandler {
 
-    private static final EventService eventService = new EventService();
+    private static final VenueService venueService = new VenueService();
 
     public static void create(Request req, Response res) {
         try {
@@ -27,8 +27,8 @@ public class VenueHandler {
             String name = (String) body.get("name");
             String address = (String) body.get("address");
             int maxCapacity = body.get("maxCapacity") != null ? ((Number) body.get("maxCapacity")).intValue() : 0;
-
-            Venue savedVenue = eventService.createVenue(id, name, address, maxCapacity);
+            Venue venue = new Venue(id, name, address, maxCapacity);
+            Venue savedVenue = venueService.createVenue(venue);
             res.sendCreated(savedVenue);
         } catch (Exception e) {
             res.sendError(400, "Gagal membuat venue: " + e.getMessage());
@@ -37,9 +37,7 @@ public class VenueHandler {
 
     public static void getAll(Request req, Response res) {
         try {
-            java.util.Map<String, String> fallback = new java.util.HashMap<>();
-            fallback.put("message", "Fungsi getAll belum diimplementasikan di Service");
-            res.sendSuccess(fallback);
+            res.sendSuccess(venueService.getAllVenues());
         } catch (Exception e) {
             res.sendError(500, "Error: " + e.getMessage());
         }
@@ -48,7 +46,7 @@ public class VenueHandler {
     public static void getById(Request req, Response res) {
         try {
             String id = req.getPathParam("id");
-            Venue venue = eventService.getVenueById(id);
+            Venue venue = venueService.getVenueById(id);
 
             if (venue == null) {
                 res.sendError(404, "Venue tidak ditemukan");
@@ -71,6 +69,27 @@ public class VenueHandler {
             res.sendSuccess(jsonResponse);
         } catch (Exception e) {
             res.sendError(500, "Error internal server: " + e.getMessage());
+        }
+    }
+
+    public static void update(Request req, Response res) {
+        try {
+            String id = req.getPathParam("id");
+            Map<String, Object> body = req.getJSON();
+            if (body == null) {
+                res.sendError(400, "Body tidak boleh kosong");
+                return;
+            }
+            String name = (String) body.get("name");
+            String address = (String) body.get("address");
+            int maxCapacity = body.get("maxCapacity") != null ? ((Number) body.get("maxCapacity")).intValue() : 0;
+
+            Venue venueBaru = new Venue(id, name, address, maxCapacity);
+            Venue hasilUpdate = venueService.updateVenue(id, venueBaru);
+
+            res.sendSuccess(hasilUpdate);
+        } catch (Exception e) {
+            res.sendError(400, "Gagal mengupdate venue: " + e.getMessage());
         }
     }
 }
