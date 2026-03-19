@@ -22,7 +22,6 @@ public class UserService {
         if (user.getName() == null || user.getEmail() == null) {
             throw new IllegalArgumentException("Nama dan Email tidak boleh kosong!");
         }
-
         return userRepository.create(user);
     }
 
@@ -33,4 +32,14 @@ public class UserService {
     public List<User> getAllUsers() throws SQLException {
         return userRepository.findAll();
     }
+
+    public User updateUser(String id, User updatedUser) {
+        try {
+            return userRepository.update(updatedUser);
+
+        } catch (Exception e) {
+            throw new RuntimeException("Gagal mengupdate user di database: " + e.getMessage());
+        }
+    }
 }
+
