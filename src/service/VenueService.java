@@ -22,4 +22,13 @@ public class VenueService {
     public List<Venue> getAllVenues() throws Exception {
         return venueRepository.findAll();
     }
+
+    public Venue updateVenue(String id, Venue updatedVenue) {
+        try {
+            return venueRepository.update(updatedVenue);
+
+        } catch (Exception e) {
+            throw new RuntimeException("Gagal mengupdate venue di database: " + e.getMessage());
+        }
+    }
 }
