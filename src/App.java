@@ -5,7 +5,6 @@ import handler.*;
 public class App {
 
     public static void main(String[] args) throws Exception {
-
         DatabaseManager.initialize();
 
         int port = 8080;
@@ -23,16 +22,20 @@ public class App {
         server.get("/api/users", UserHandler::getAll);
         server.get("/api/users/{id}", UserHandler::getById);
         server.post("/api/users", UserHandler::create);
+        server.put("/api/users/{id}", UserHandler::update);
 
         server.get("/api/venues", VenueHandler::getAll);
         server.get("/api/venues/{id}", VenueHandler::getById);
         server.post("/api/venues", VenueHandler::create);
+        server.put("/api/venues/{id}", VenueHandler::update);
 
         server.get("/api/events/price-summary", EventHandler::getAll);
+        server.get("/api/reports/sales", EventHandler::getSalesReport);
 
         server.get("/api/events", EventHandler::getAll);
         server.get("/api/events/{id}", EventHandler::getById);
         server.post("/api/events", EventHandler::create);
+        server.put("/api/events/{id}", EventHandler::update);
 
         server.get("/api/tickets", TicketHandler::getAll);
         server.get("/api/tickets/{id}", TicketHandler::getById);
