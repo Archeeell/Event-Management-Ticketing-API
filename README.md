@@ -34,6 +34,7 @@ Jika ingin menjalankan secara manual via terminal, masuk ke folder `src/` terleb
   javac -cp ".:../lib/*" App.java server/*.java database/*.java
   Menjalankan Server:
 =- Menjalankan Server: -=
+
 Bash
 # Windows
 java -cp ".;../lib/*" App
@@ -53,3 +54,82 @@ Aplikasi ini berjalan di port 8080 secara default (http://localhost:8080). Berik
 🎤 3. Fitur Manajemen EventMethodEndpointKeteranganGET/api/events/price-summaryMengambil ringkasan harga tiket eventGET/api/eventsMengambil seluruh data eventGET/api/events/{id}Mengambil data event berdasarkan IDPOST/api/eventsMenambahkan data event baru
 
 🎫 4. Fitur Transaksi TiketMethodEndpointKeteranganGET/api/ticketsMengambil seluruh data transaksi tiketGET/api/tickets/{id}Mengambil detail tiket berdasarkan IDPOST/api/ticketsMelakukan pembelian tiket baruPUT/api/tickets/{id}/refundMelakukan proses pengembalian dana (refund)
+
+
+## 📸 Screenshot Postman dari Setiap Request
+Berikut merupakan dokumentasi berupa screenshot postman dari setiap request yang dijalankan:
+
+1. <img width="2872" height="1815" alt="1" src="https://github.com/user-attachments/assets/cabafc2f-c905-4787-95ee-0f4a605d7c74" />
+
+2. <img width="2862" height="1802" alt="2" src="https://github.com/user-attachments/assets/775bc256-cd31-45e0-ab1c-4f99d8a22631" />
+
+3. <img width="2867" height="1807" alt="3" src="https://github.com/user-attachments/assets/7630c0e8-96ff-4208-8877-3a2008c79fd1" />
+
+4. <img width="2870" height="1795" alt="4" src="https://github.com/user-attachments/assets/cc6ac4dd-1cea-4e2d-9861-3c75f2312968" />
+
+5. <img width="2870" height="1815" alt="5" src="https://github.com/user-attachments/assets/6ccf1f16-5bc5-44ae-8e93-0a84d2e7caf7" />
+
+6. <img width="2867" height="1800" alt="6" src="https://github.com/user-attachments/assets/8c0682b7-71c4-47c5-bc05-ef94e4ffaf27" />
+
+7. <img width="2865" height="1810" alt="7" src="https://github.com/user-attachments/assets/8cd35e4f-f828-457f-a278-6540e4efb411" />
+
+8. <img width="2865" height="1807" alt="8" src="https://github.com/user-attachments/assets/e13747a0-af95-4dbf-8503-fc2eae6e1737" />
+
+9. <img width="2867" height="1812" alt="9" src="https://github.com/user-attachments/assets/c4574ca5-8dfb-40d7-b90d-b947391a0334" />
+
+10. <img width="2865" height="1810" alt="10" src="https://github.com/user-attachments/assets/cfff810a-b87e-4095-b6a2-b6d2288534bb" />
+
+11. <img width="2870" height="1807" alt="11" src="https://github.com/user-attachments/assets/bbfd463c-e927-4104-a96f-b32fe105f092" />
+
+12. <img width="2870" height="1802" alt="12" src="https://github.com/user-attachments/assets/906211e2-0fed-4522-8ac2-7f6d31402745" />
+
+13. <img width="2867" height="1807" alt="13" src="https://github.com/user-attachments/assets/0a2d4ee4-015d-4911-91a2-2aab99db4c42" />
+
+14. <img width="2862" height="1800" alt="14" src="https://github.com/user-attachments/assets/6c973922-c925-46bd-bf47-5146337a6908" />
+
+15. <img width="2860" height="1795" alt="15" src="https://github.com/user-attachments/assets/4c26b49b-de16-44fc-855a-e05e2326acb8" />
+
+16. <img width="2875" height="1800" alt="16" src="https://github.com/user-attachments/assets/92f33dab-2544-4909-ad57-1ba67ac41001" />
+
+17. <img width="2865" height="1810" alt="17" src="https://github.com/user-attachments/assets/b743e664-aada-4748-8fdd-4bb33a94efb8" />
+
+18. <img width="2860" height="1810" alt="18" src="https://github.com/user-attachments/assets/e1a1af69-7ca4-4524-b37f-dd11d114fc15" />
+
+
+Berikut merupakan rincian dari gambar yang tertera (sesuai urutan):
+
+1.GET /api/users User
+
+2.GET /api/users/{id} User
+
+3.POST /api/users User
+
+4.PUT /api/users/{id} User
+
+5.GET /api/venues Venue
+
+6.GET /api/venues/{id} Venue
+
+7.POST /api/venues Venue
+
+8.PUT /api/venues/{id} Venue
+
+9.GET /api/events Event
+
+10.GET /api/events/{id} Event
+
+11.POST /api/events Event
+
+12.PUT /api/events/{id} Event
+
+13.GET /api/tickets Ticket
+
+14.GET /api/tickets/{id} Ticket
+
+15.POST /api/tickets Ticket
+
+16.PUT /api/tickets/{id}/refund Ticket
+
+17.GET /api/events/price-summary Report
+
+18.GET /api/reports/sales?eventId={id} Report
