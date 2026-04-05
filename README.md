@@ -47,14 +47,36 @@ Jika server berhasil menyala, akan muncul pesan log di konsol:SERVER BERHASIL DI
 📋 Daftar Rute & Endpoint API (Untuk Pengujian Postman)
 Aplikasi ini berjalan di port 8080 secara default (http://localhost:8080). Berikut adalah seluruh daftar endpoint API kelompok kami yang siap diuji di Postman:
 
-👤 1. Fitur Manajemen UserMethodEndpointKeteranganGET/api/usersMengambil seluruh data userGET/api/users/{id}Mengambil data user berdasarkan IDPOST/api/usersMenambahkan/Registrasi user baru
+## 📋 List Request Endpoint API
 
-🏢 2. Fitur Manajemen VenueMethodEndpointKeteranganGET/api/venuesMengambil seluruh data tempat/venueGET/api/venues/{id}Mengambil data venue berdasarkan IDPOST/api/venuesMenambahkan data venue baru
+### 👤 1. Fitur Manajemen User
+* **Keterangan & Endpoint:**
+  * Mengambil seluruh data user: `GET /api/users`
+  * Mengambil data user berdasarkan ID: `GET /api/users/{id}`
+  * Menambahkan/Registrasi user baru: `POST /api/users`
+  * Mengedit data user berdasarkan ID: `PUT /api/users/{id}`
 
-🎤 3. Fitur Manajemen EventMethodEndpointKeteranganGET/api/events/price-summaryMengambil ringkasan harga tiket eventGET/api/eventsMengambil seluruh data eventGET/api/events/{id}Mengambil data event berdasarkan IDPOST/api/eventsMenambahkan data event baru
+### 🏢 2. Fitur Manajemen Venue
+* **Keterangan & Endpoint:**
+  * Mengambil seluruh data venue: `GET /api/venues`
+  * Mengambil data venue berdasarkan ID: `GET /api/venues/{id}`
+  * Menambahkan data venue baru: `POST /api/venues`
+  * Mengedit data venue berdasarkan ID: `PUT /api/venues/{id}`
 
-🎫 4. Fitur Transaksi TiketMethodEndpointKeteranganGET/api/ticketsMengambil seluruh data transaksi tiketGET/api/tickets/{id}Mengambil detail tiket berdasarkan IDPOST/api/ticketsMelakukan pembelian tiket baruPUT/api/tickets/{id}/refundMelakukan proses pengembalian dana (refund)
+### 🎤 3. Fitur Manajemen Event
+* **Keterangan & Endpoint:**
+  * Mengambil ringkasan harga tiket event: `GET /api/events/price-summary`
+  * Mengambil seluruh data event: `GET /api/events`
+  * Mengambil data event berdasarkan ID: `GET /api/events/{id}`
+  * Menambahkan data event baru: `POST /api/events`
+  * Mengedit data event berdasarkan ID: `PUT /api/events/{id}`
 
+### 🎫 4. Fitur Transaksi Tiket
+* **Keterangan & Endpoint:**
+  * Mengambil seluruh data transaksi tiket: `GET /api/tickets`
+  * Mengambil detail tiket berdasarkan ID: `GET /api/tickets/{id}`
+  * Melakukan pembelian tiket baru: `POST /api/tickets`
+  * Melakukan proses pengembalian dana (refund): `PUT /api/tickets/{id}/refund`
 
 ## 📸 Dokumentasi Hasil Request Endpoint Postman
 Berikut merupakan dokumentasi berupa screenshot postman dari setiap request yang dijalankan:
