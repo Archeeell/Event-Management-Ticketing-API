@@ -42,7 +42,7 @@ java -cp ".;../lib/*" App
 # Linux/Mac
 java -cp ".:../lib/*" App
 
-Jika server berhasil menyala, akan muncul pesan log di konsol:SERVER BERHASIL DINYALAKAN di URL Lokal: http://localhost:8080
+💡 Jika server berhasil menyala, akan muncul pesan log di konsol: "SERVER BERHASIL DINYALAKAN di URL Lokal: http://localhost:8080"
 
 📋 Daftar Rute & Endpoint API (Untuk Pengujian Postman)
 Aplikasi ini berjalan di port 8080 secara default (http://localhost:8080). Berikut adalah seluruh daftar endpoint API kelompok kami yang siap diuji di Postman:
@@ -77,6 +77,11 @@ Aplikasi ini berjalan di port 8080 secara default (http://localhost:8080). Berik
   * Mengambil detail tiket berdasarkan ID: `GET /api/tickets/{id}`
   * Melakukan pembelian tiket baru: `POST /api/tickets`
   * Melakukan proses pengembalian dana (refund): `PUT /api/tickets/{id}/refund`
+
+  ### 📊 5. Fitur Laporan
+* **Keterangan & Endpoint:**
+  * Mengambil laporan penjualan berdasarkan ID Event: `GET /api/reports/sales?eventId={id}`
+  
 
 ## 📸 Dokumentasi Hasil Request Endpoint Postman
 Berikut merupakan dokumentasi berupa screenshot postman dari setiap request yang dijalankan:
