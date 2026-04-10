@@ -78,7 +78,7 @@ Aplikasi ini berjalan di port 8080 secara default (http://localhost:8080). Berik
   * Melakukan pembelian tiket baru: `POST /api/tickets`
   * Melakukan proses pengembalian dana (refund): `PUT /api/tickets/{id}/refund`
 
-  ### 📊 5. Fitur Laporan
+### 📊 5. Fitur Laporan
 * **Keterangan & Endpoint:**
   * Mengambil laporan penjualan berdasarkan ID Event: `GET /api/reports/sales?eventId={id}`
   
