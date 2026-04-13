@@ -139,3 +139,69 @@ Berikut merupakan dokumentasi berupa screenshot postman dari setiap request yang
 
 ## 18. GET /api/reports/sales?eventId={id} Report
 <img width="2860" height="1810" alt="18" src="https://github.com/user-attachments/assets/e1a1af69-7ca4-4524-b37f-dd11d114fc15" />
+
+## ## Struktur Folder Project
+
+```text
+tugas2-oop-d-kelompok4
+├── lib
+│   ├── jackson-annotations-2.13.3.jar
+│   ├── jackson-core-2.13.3.jar
+│   ├── jackson-databind-2.13.3.jar
+│   └── sqlite-jdbc-3.49.1.0.jar
+│
+├── postman
+│   ├── collections
+│   │   └── New Collection
+│   │       └── New Request.request.yaml
+│   └── globals
+│       └── workspace.globals.yaml
+│
+├── src
+│   ├── database
+│   │   └── DatabaseManager.java
+│   │
+│   ├── exception
+│   │   ├── EventNotFoundException.java
+│   │   ├── RefundNotAllowedException.java
+│   │   └── TicketSoldOutException.java
+│   │
+│   ├── handler
+│   │   ├── EventHandler.java
+│   │   ├── TicketHandler.java
+│   │   ├── UserHandler.java
+│   │   └── VenueHandler.java
+│   │
+│   ├── model
+│   │   ├── Concert.java
+│   │   ├── Event.java
+│   │   ├── Refundable.java
+│   │   ├── Seminar.java
+│   │   ├── SportMatch.java
+│   │   ├── Ticket.java
+│   │   ├── User.java
+│   │   └── Venue.java
+│   │
+│   ├── repository
+│   │   ├── EventRepository.java
+│   │   ├── TicketRepository.java
+│   │   ├── UserRepository.java
+│   │   └── VenueRepository.java
+│   │
+│   ├── server
+│   │   ├── Request.java
+│   │   ├── Response.java
+│   │   ├── RouteHandler.java
+│   │   └── Server.java
+│   │
+│   ├── service
+│   │   ├── EventService.java
+│   │   ├── TicketService.java
+│   │   ├── UserService.java
+│   │   └── VenueService.java
+│   │
+│   └── App.java
+│
+├── database.db
+├── README.md
+└── tugas2-oop-d-kelompok4.iml
