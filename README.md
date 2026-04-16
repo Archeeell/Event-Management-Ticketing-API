@@ -140,7 +140,7 @@ Berikut merupakan dokumentasi berupa screenshot postman dari setiap request yang
 ## 18. GET /api/reports/sales?eventId={id} Report
 <img width="2860" height="1810" alt="18" src="https://github.com/user-attachments/assets/e1a1af69-7ca4-4524-b37f-dd11d114fc15" />
 
-## ## Struktur Folder Project
+## Struktur Folder Project
 
 ```text
 tugas2-oop-d-kelompok4
