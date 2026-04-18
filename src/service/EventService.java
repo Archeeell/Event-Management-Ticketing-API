@@ -3,33 +3,23 @@ package service;
 import model.Event;
 import model.Venue;
 import repository.EventRepository;
-import repository.VenueRepository;
 import java.util.List;
 
 public class EventService {
     private final EventRepository eventRepository;
-    private final VenueRepository venueRepository;
+    private final VenueService venueService;
 
     public EventService() {
         this.eventRepository = new EventRepository();
-        this.venueRepository = new VenueRepository();
-    }
-
-
-    public Venue createVenue(String id, String name, String address, int maxCapacity) {
-        Venue venue = new Venue(id, name, address, maxCapacity);
-        try {
-            venueRepository.create(venue);
-        } catch (Exception e) {
-            System.out.println("Eror saat insert venue: " + e.getMessage());
-        }
-        return venue;
+        this.venueService = new VenueService();
     }
 
     public Event createEvent(Event event) {
         try {
-
-            eventRepository.create(event);
+            if (venueService.getVenueById(event.getVenueId()) == null) {
+                System.out.println("Peringatan: Venue ID tidak ditemukan!");
+            }
+            return eventRepository.create(event);
         } catch (Exception e) {
             System.out.println("Eror saat insert event: " + e.getMessage());
         }
@@ -54,7 +44,7 @@ public class EventService {
 
     public Venue getVenueById(String id) {
         try {
-            return venueRepository.findById(id);
+            return venueService.getVenueById(id);
         } catch (Exception e) {
             return null;
         }
