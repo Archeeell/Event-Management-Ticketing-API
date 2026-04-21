@@ -142,6 +142,8 @@ Berikut merupakan dokumentasi berupa screenshot postman dari setiap request yang
 
 ## Struktur Folder Project
 
+## Struktur Folder Project
+
 ```text
 tugas2-oop-d-kelompok4
 ├── lib
@@ -205,3 +207,14 @@ tugas2-oop-d-kelompok4
 ├── database.db
 ├── README.md
 └── tugas2-oop-d-kelompok4.iml
+```
+
+## Pembagian Tugas Anggota
+
+| Anggota | NIM | Tanggung Jawab |
+|---------|------------|----------------|
+| Archellyno | 2505551116 | Ekstrak dokumen, Database, Model, Exception, App.java, Postman Collection |
+| Christopher | 2505551122 | Event Repository, Event Service, Event Handler |
+| Ananta | 2505551006 | Ticket Repository, Ticket Service, Ticket Handler |
+| Michell | 2505551020 | User Repository, User Service, User Handler |
+| Refika | 2505551071 | Venue Repository, Venue Service, Venue Handler |
