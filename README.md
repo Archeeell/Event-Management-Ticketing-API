@@ -1,180 +1,180 @@
-# 🎟️ Tugas 2 OOP - Sistem Manajemen Event dan Ticketing
+# 🎟️ Event Management & Ticketing API
 
-Dokumen ini berisi panduan teknis mengenai cara menyiapkan, menjalankan, dan menguji aplikasi API Sistem Manajemen Event dan Ticketing menggunakan IntelliJ IDEA dan Postman.
+> A Java-based REST API for managing events, venues, users, tickets, refunds, and sales reports — built with a lightweight custom HTTP server and SQLite.
 
----
+![Java](https://img.shields.io/badge/Java-11-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![SQLite](https://img.shields.io/badge/Database-SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![REST API](https://img.shields.io/badge/API-REST-009688?style=for-the-badge)
+![Postman](https://img.shields.io/badge/Tested%20with-Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white)
 
-## 🛠️ Prasyarat (Prerequisites)
-Sebelum menjalankan aplikasi, pastikan perangkat Anda telah terinstal software berikut:
-1. **Java Development Kit (JDK 11)**
-2. **IntelliJ IDEA** (Sistem IDE Utama)
-3. **Postman** (Untuk pengujian endpoint API)
+## 📌 Overview
 
----
+**Event Management & Ticketing API** is a backend application developed in Java for managing an event and ticketing ecosystem.
 
-## 🚀 Cara Menjalankan Kode Program (How to Run)
+The application provides REST-style endpoints for users, venues, events, tickets, refunds, and sales reporting. Instead of relying on a framework such as Spring Boot, the project implements its own lightweight HTTP server and routing layer using Java's built-in `HttpServer`.
 
-Ikuti langkah-langkah di bawah ini untuk mengeksekusi server aplikasi:
+The project was developed as an Object-Oriented Programming application and emphasizes clean separation between HTTP handling, business logic, data access, domain models, and database operations.
 
-### 1. Jalankan Melalui IntelliJ IDEA (Rekomendasi)
-* Buka IntelliJ IDEA, pilih **Open**, dan arahkan ke folder root proyek (`tugas2-oop-d-kelompok4`).
-* Pastikan Project SDK sudah diatur ke **JDK 11**.
-* Masuk ke folder direktori `src/App.java`.
-* Klik ikon **Run** (segitiga hijau ▶️) di sebelah fungsi `public static void main` untuk menyalakan server.
+## ✨ Key Features
 
-### 2. Jalankan Melalui Terminal / Command Prompt
-Jika ingin menjalankan secara manual via terminal, masuk ke folder `src/` terlebih dahulu, lalu jalankan perintah berikut:
+- 👤 User management
+- 🏢 Venue management
+- 🎤 Event management
+- 🎫 Ticket purchasing and management
+- 💸 Ticket refund processing
+- 📊 Event price summaries
+- 📈 Sales reports by event
+- 🗄️ SQLite database integration
+- 🧩 Layered backend architecture
+- 🚦 Custom HTTP routing with path parameters
+- ⚠️ Custom exception handling
+- 🧪 API testing with Postman
 
-* **Kompilasi Kode:**
-  ```bash
-  # Windows
-  javac -cp ".;../lib/*" App.java server/*.java database/*.java
+## 🏗️ Architecture
 
-  # Linux/Mac
-  javac -cp ".:../lib/*" App.java server/*.java database/*.java
-  Menjalankan Server:
-=- Menjalankan Server: -=
-
-Bash
-# Windows
-java -cp ".;../lib/*" App
-
-# Linux/Mac
-java -cp ".:../lib/*" App
-
-💡 Jika server berhasil menyala, akan muncul pesan log di konsol: "SERVER BERHASIL DINYALAKAN di URL Lokal: http://localhost:8080"
-
-📋 Daftar Rute & Endpoint API (Untuk Pengujian Postman)
-Aplikasi ini berjalan di port 8080 secara default (http://localhost:8080). Berikut adalah seluruh daftar endpoint API kelompok kami yang siap diuji di Postman:
-
-## 📋 List Request Endpoint API
-
-### 👤 1. Fitur Manajemen User
-* **Keterangan & Endpoint:**
-  * Mengambil seluruh data user: `GET /api/users`
-  * Mengambil data user berdasarkan ID: `GET /api/users/{id}`
-  * Menambahkan/Registrasi user baru: `POST /api/users`
-  * Mengedit data user berdasarkan ID: `PUT /api/users/{id}`
-
-### 🏢 2. Fitur Manajemen Venue
-* **Keterangan & Endpoint:**
-  * Mengambil seluruh data venue: `GET /api/venues`
-  * Mengambil data venue berdasarkan ID: `GET /api/venues/{id}`
-  * Menambahkan data venue baru: `POST /api/venues`
-  * Mengedit data venue berdasarkan ID: `PUT /api/venues/{id}`
-
-### 🎤 3. Fitur Manajemen Event
-* **Keterangan & Endpoint:**
-  * Mengambil ringkasan harga tiket event: `GET /api/events/price-summary`
-  * Mengambil seluruh data event: `GET /api/events`
-  * Mengambil data event berdasarkan ID: `GET /api/events/{id}`
-  * Menambahkan data event baru: `POST /api/events`
-  * Mengedit data event berdasarkan ID: `PUT /api/events/{id}`
-
-### 🎫 4. Fitur Transaksi Tiket
-* **Keterangan & Endpoint:**
-  * Mengambil seluruh data transaksi tiket: `GET /api/tickets`
-  * Mengambil detail tiket berdasarkan ID: `GET /api/tickets/{id}`
-  * Melakukan pembelian tiket baru: `POST /api/tickets`
-  * Melakukan proses pengembalian dana (refund): `PUT /api/tickets/{id}/refund`
-
-### 📊 5. Fitur Laporan
-* **Keterangan & Endpoint:**
-  * Mengambil laporan penjualan berdasarkan ID Event: `GET /api/reports/sales?eventId={id}`
-  
-
-## 📸 Dokumentasi Hasil Request Endpoint Postman
-Berikut merupakan dokumentasi berupa screenshot postman dari setiap request yang dijalankan:
-
-## 1. GET /api/users User
-<img width="2872" height="1815" alt="1" src="https://github.com/user-attachments/assets/cabafc2f-c905-4787-95ee-0f4a605d7c74" />
-
-## 2. GET /api/users/{id} User
-<img width="2862" height="1802" alt="2" src="https://github.com/user-attachments/assets/775bc256-cd31-45e0-ab1c-4f99d8a22631" />
-
-## 3. POST /api/users User
-<img width="2867" height="1807" alt="3" src="https://github.com/user-attachments/assets/7630c0e8-96ff-4208-8877-3a2008c79fd1" />
-
-## 4. PUT /api/users/{id} User
-<img width="2870" height="1795" alt="4" src="https://github.com/user-attachments/assets/cc6ac4dd-1cea-4e2d-9861-3c75f2312968" />
-
-## 5. GET /api/venues Venue
-<img width="2870" height="1815" alt="5" src="https://github.com/user-attachments/assets/6ccf1f16-5bc5-44ae-8e93-0a84d2e7caf7" />
-
-## 6. GET /api/venues/{id} Venue
-<img width="2867" height="1800" alt="6" src="https://github.com/user-attachments/assets/8c0682b7-71c4-47c5-bc05-ef94e4ffaf27" />
-
-## 7. POST /api/venues Venue
-<img width="2865" height="1810" alt="7" src="https://github.com/user-attachments/assets/8cd35e4f-f828-457f-a278-6540e4efb411" />
-
-## 8. PUT /api/venues/{id} Venue
-<img width="2865" height="1807" alt="8" src="https://github.com/user-attachments/assets/e13747a0-af95-4dbf-8503-fc2eae6e1737" />
-
-## 9. GET /api/events Event
-<img width="2867" height="1812" alt="9" src="https://github.com/user-attachments/assets/c4574ca5-8dfb-40d7-b90d-b947391a0334" />
-
-## 10. GET /api/events/{id} Event
-<img width="2865" height="1810" alt="10" src="https://github.com/user-attachments/assets/cfff810a-b87e-4095-b6a2-b6d2288534bb" />
-
-## 11. POST /api/events Event
-<img width="2870" height="1807" alt="11" src="https://github.com/user-attachments/assets/bbfd463c-e927-4104-a96f-b32fe105f092" />
-
-## 12. PUT /api/events/{id} Event
-<img width="2870" height="1802" alt="12" src="https://github.com/user-attachments/assets/906211e2-0fed-4522-8ac2-7f6d31402745" />
-
-## 13. GET /api/tickets Ticket
-<img width="2867" height="1807" alt="13" src="https://github.com/user-attachments/assets/0a2d4ee4-015d-4911-91a2-2aab99db4c42" />
-
-## 14. GET /api/tickets/{id} Ticket
-<img width="2862" height="1800" alt="14" src="https://github.com/user-attachments/assets/6c973922-c925-46bd-bf47-5146337a6908" />
-
-## 15. POST /api/tickets Ticket
-<img width="2860" height="1795" alt="15" src="https://github.com/user-attachments/assets/4c26b49b-de16-44fc-855a-e05e2326acb8" />
-
-## 16. PUT /api/tickets/{id}/refund Ticket
-<img width="2875" height="1800" alt="16" src="https://github.com/user-attachments/assets/92f33dab-2544-4909-ad57-1ba67ac41001" />
-
-## 17. GET /api/events/price-summary Report
-<img width="2865" height="1810" alt="17" src="https://github.com/user-attachments/assets/b743e664-aada-4748-8fdd-4bb33a94efb8" />
-
-## 18. GET /api/reports/sales?eventId={id} Report
-<img width="2860" height="1810" alt="18" src="https://github.com/user-attachments/assets/e1a1af69-7ca4-4524-b37f-dd11d114fc15" />
-
-## Struktur Folder Project
-
-## Struktur Folder Project
+The application follows a layered architecture:
 
 ```text
-tugas2-oop-d-kelompok4
-├── lib
+HTTP Request
+     │
+     ▼
+┌─────────────────────┐
+│ Custom HTTP Server  │
+│ & Routing Layer     │
+└─────────┬───────────┘
+          ▼
+┌─────────────────────┐
+│      Handler        │
+│ HTTP Request Logic  │
+└─────────┬───────────┘
+          ▼
+┌─────────────────────┐
+│      Service        │
+│   Business Logic    │
+└─────────┬───────────┘
+          ▼
+┌─────────────────────┐
+│    Repository       │
+│    Data Access      │
+└─────────┬───────────┘
+          ▼
+┌─────────────────────┐
+│       SQLite        │
+│      Database       │
+└─────────────────────┘
+```
+
+This separation makes the application easier to understand, maintain, and extend.
+
+## 🧠 OOP Design
+
+The project applies several core OOP concepts:
+
+### Abstraction
+
+`Event` is defined as an abstract class with a common structure and an abstract `calculateTicketPrice()` method.
+
+### Inheritance
+
+Different event types can extend the base `Event` model, such as:
+
+- `Concert`
+- `Seminar`
+- `SportMatch`
+
+### Polymorphism
+
+Each concrete event type can provide its own ticket-price calculation while being treated as an `Event`.
+
+### Encapsulation
+
+Model classes encapsulate their attributes and expose controlled access through getters and setters.
+
+### Interface
+
+`Refundable` provides a contract for refund-related behavior.
+
+## 📋 API Endpoints
+
+Base URL:
+
+```text
+http://localhost:8080
+```
+
+### 👤 User Management
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/users` | Get all users |
+| GET | `/api/users/{id}` | Get user by ID |
+| POST | `/api/users` | Create a new user |
+| PUT | `/api/users/{id}` | Update user |
+
+### 🏢 Venue Management
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/venues` | Get all venues |
+| GET | `/api/venues/{id}` | Get venue by ID |
+| POST | `/api/venues` | Create a new venue |
+| PUT | `/api/venues/{id}` | Update venue |
+
+### 🎤 Event Management
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/events` | Get all events |
+| GET | `/api/events/{id}` | Get event by ID |
+| GET | `/api/events/price-summary` | Get event ticket-price summary |
+| POST | `/api/events` | Create a new event |
+| PUT | `/api/events/{id}` | Update event |
+
+### 🎫 Ticket Management
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/tickets` | Get all tickets |
+| GET | `/api/tickets/{id}` | Get ticket by ID |
+| POST | `/api/tickets` | Purchase a ticket |
+| PUT | `/api/tickets/{id}/refund` | Process a ticket refund |
+
+### 📊 Reports
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/reports/sales?eventId={id}` | Get sales report for an event |
+
+## 📂 Project Structure
+
+```text
+tugas2-oop-d-kelompok4/
+├── lib/
 │   ├── jackson-annotations-2.13.3.jar
 │   ├── jackson-core-2.13.3.jar
 │   ├── jackson-databind-2.13.3.jar
 │   └── sqlite-jdbc-3.49.1.0.jar
 │
-├── postman
-│   ├── collections
-│   │   └── New Collection
-│   │       └── New Request.request.yaml
-│   └── globals
-│       └── workspace.globals.yaml
+├── postman/
+│   ├── collections/
+│   └── globals/
 │
-├── src
-│   ├── database
+├── src/
+│   ├── database/
 │   │   └── DatabaseManager.java
 │   │
-│   ├── exception
+│   ├── exception/
 │   │   ├── EventNotFoundException.java
 │   │   ├── RefundNotAllowedException.java
 │   │   └── TicketSoldOutException.java
 │   │
-│   ├── handler
+│   ├── handler/
 │   │   ├── EventHandler.java
 │   │   ├── TicketHandler.java
 │   │   ├── UserHandler.java
 │   │   └── VenueHandler.java
 │   │
-│   ├── model
+│   ├── model/
 │   │   ├── Concert.java
 │   │   ├── Event.java
 │   │   ├── Refundable.java
@@ -184,19 +184,19 @@ tugas2-oop-d-kelompok4
 │   │   ├── User.java
 │   │   └── Venue.java
 │   │
-│   ├── repository
+│   ├── repository/
 │   │   ├── EventRepository.java
 │   │   ├── TicketRepository.java
 │   │   ├── UserRepository.java
 │   │   └── VenueRepository.java
 │   │
-│   ├── server
+│   ├── server/
 │   │   ├── Request.java
 │   │   ├── Response.java
 │   │   ├── RouteHandler.java
 │   │   └── Server.java
 │   │
-│   ├── service
+│   ├── service/
 │   │   ├── EventService.java
 │   │   ├── TicketService.java
 │   │   ├── UserService.java
@@ -209,12 +209,158 @@ tugas2-oop-d-kelompok4
 └── tugas2-oop-d-kelompok4.iml
 ```
 
-## Pembagian Tugas Anggota
+## 🛠️ Tech Stack
 
-| Anggota | NIM | Tanggung Jawab |
-|---------|------------|----------------|
-| Archellyno | 2505551116 | Ekstrak dokumen, Database, Model, Exception, App.java, Postman Collection |
-| Christopher | 2505551122 | Event Repository, Event Service, Event Handler |
-| Ananta | 2505551006 | Ticket Repository, Ticket Service, Ticket Handler |
-| Michell | 2505551020 | User Repository, User Service, User Handler |
-| Refika | 2505551071 | Venue Repository, Venue Service, Venue Handler |
+| Technology | Purpose |
+|---|---|
+| **Java 11** | Application development |
+| **Java HttpServer** | Lightweight HTTP server and request handling |
+| **SQLite** | Relational database |
+| **SQLite JDBC** | Java-to-SQLite connectivity |
+| **Jackson** | JSON serialization/deserialization |
+| **Postman** | API testing |
+| **IntelliJ IDEA** | Development environment |
+
+## 🚀 Getting Started
+
+### 1. Prerequisites
+
+Install:
+
+- JDK 11
+- IntelliJ IDEA (recommended)
+- Postman for API testing
+
+Verify Java:
+
+```bash
+java -version
+javac -version
+```
+
+### 2. Run with IntelliJ IDEA
+
+1. Open the repository in IntelliJ IDEA.
+2. Set the Project SDK to **JDK 11**.
+3. Open `src/App.java`.
+4. Run the `main()` method.
+5. The server should start on port `8080`.
+
+Expected server address:
+
+```text
+http://localhost:8080
+```
+
+### 3. Run from Terminal
+
+From the `src/` directory:
+
+**Windows:**
+
+```bash
+javac -cp ".;../lib/*" App.java server/*.java database/*.java
+java -cp ".;../lib/*" App
+```
+
+**Linux/macOS:**
+
+```bash
+javac -cp ".:../lib/*" App.java server/*.java database/*.java
+java -cp ".:../lib/*" App
+```
+
+## 🧪 Testing with Postman
+
+The repository includes Postman resources for testing the API.
+
+A typical request flow is:
+
+```text
+Create User
+    ↓
+Create Venue
+    ↓
+Create Event
+    ↓
+Purchase Ticket
+    ↓
+View Ticket
+    ↓
+Generate Sales Report
+```
+
+The project also covers refund handling and event price summaries.
+
+## ⚠️ Error Handling
+
+The application uses custom exceptions to represent business-level errors, including:
+
+- `EventNotFoundException` — event cannot be found.
+- `RefundNotAllowedException` — refund operation violates the application's rules.
+- `TicketSoldOutException` — ticket availability has been exhausted.
+
+The custom server also distinguishes common HTTP outcomes such as `404 Not Found`, `405 Method Not Allowed`, and `500 Internal Server Error`.
+
+## 💡 Technical Highlight: Custom Routing
+
+One of the interesting parts of this project is the custom routing mechanism implemented in `Server.java`.
+
+It supports route registration for different HTTP methods and parameterized paths such as:
+
+```text
+/api/events/{id}
+/api/tickets/{id}/refund
+```
+
+The server matches the incoming HTTP method and path to the appropriate handler without using a full web framework.
+
+> **Note:** Specific routes should be registered before parameterized routes when paths can overlap. For example, `/api/events/price-summary` should be matched before `/api/events/{id}`.
+
+## 📚 What This Project Demonstrates
+
+This project demonstrates practical experience with:
+
+- REST-style API design
+- Java OOP
+- Abstraction, inheritance, and polymorphism
+- Layered architecture
+- Repository and service separation
+- SQLite database integration
+- JSON request/response handling
+- HTTP routing
+- Custom exception handling
+- API testing with Postman
+
+## 🔮 Possible Improvements
+
+Potential future improvements include:
+
+- 🔐 Authentication and authorization
+- 📄 OpenAPI/Swagger documentation
+- 🧪 Automated unit and integration tests
+- 🐳 Docker support
+- ⚙️ Environment-based configuration
+- 📦 Dependency management with Maven/Gradle
+- 🔄 Pagination and filtering
+- 📝 Centralized API error-response format
+- 🌐 Deployment to a cloud server
+
+## 👥 Team
+
+| Member | Responsibility |
+|---|---|
+| **Archellyno** | Database, Model, Exception, `App.java`, Postman Collection |
+| **Christopher** | Event Repository, Service & Handler |
+| **Ananta** | Ticket Repository, Service & Handler |
+| **Michell** | User Repository, Service & Handler |
+| **Refika** | Venue Repository, Service & Handler |
+
+## 👨‍💻 Author
+
+**Archellyno**  
+Information Technology Student — Universitas Udayana
+
+---
+
+⭐ Built as an Object-Oriented Programming project to explore backend development, REST APIs, database integration, and software architecture with Java.
